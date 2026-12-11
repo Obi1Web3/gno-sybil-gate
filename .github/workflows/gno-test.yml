@@ -1,4 +1,4 @@
-name: Gno & Go CI
+﻿name: Gno & Go CI
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
 
       - name: Install gno CLI
         run: |
-          git clone --depth 1 https://github.com /tmp/gno
+          git clone --depth 1 https://https://github.com /tmp/gno
           cd /tmp/gno/gno.land && go install ./cmd/gno
 
       - name: Run gno test on p/sybilgate
