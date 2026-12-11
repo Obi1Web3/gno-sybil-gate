@@ -1,20 +1,27 @@
-gno-sybil-gate
+Overview
 
-Reusable Proof-of-Personhood (PoP) Package & Reference Realm for gno.land
-gno-sybil-gate provides a modular, privacy-preserving Sybil-resistance primitive for gno.land dApps, DAOs, governance realms, and community faucets—enforcing strict one-human, one-action guarantees without storing personally identifiable information (PII) on-chain.
-Grant Proposal: gnolang/grants#21
+gno-sybil-gate provides a modular, privacy-preserving Sybil-resistance primitive for gno.land dApps, DAOs, governance realms, and community faucets. It enforces strict one-human, one-action guarantees via cryptographic attestations and salted nullifiers—without ever writing personally identifiable information (PII) to GnoVM state.
 
-Architecture Overview
+System Architecture
 
 Show Code
 Download diagram SVG
 
-Repository Layout
+Repository Structure
 
-• p/sybilgate/ — Importable Gno library (gno.land/p/obi1web3/sybilgate) providing Gate, signer management, domain-separated digest construction, expiration checks, and avl.Tree-backed nullifier tracking.
-• r/sybilgate_demo/ — Reference Gno realm (gno.land/r/obi1web3/sybilgate_demo) demonstrating a live Sybil-gated governance poll with native gnoweb Render() output.
 
-Quick Usage in Any Gno Realm
+Path	Description
+p/sybilgate/
+	Importable Gno library (gno.land/p/obi1web3/sybilgate) with Gate, signer rotation, domain-separated digest builder, and avl.Tree nullifier store.
+r/sybilgate_demo/
+	Reference Gno realm (gno.land/r/obi1web3/sybilgate_demo) implementing a live Sybil-gated governance poll with native gnoweb Render() views.
+cmd/signer/
+	Stateless Go HTTP attestation bridge handling OAuth 2.0 PKCE token exchange, nullifier derivation, and ECDSA attestation signing.
+.github/workflows/
+	Automated CI running gno test and Go unit/build checks on every push and pull request.
+
+
+Quick Integration in Any Gno Realm
 
 go
 package my_dao
@@ -39,21 +46,23 @@ func ProtectedAction(cur realm, signerID, nullifier string, expiresAt int64, sig
 }
 Use code with caution.
 
-Running Unit Tests Locally
+Running Tests & Local Signer
 
-With the gno CLI installed:
 bash
-gno test ./p/sybilgate/...
+# 1. Run Gno package unit tests
+gno test -v ./p/sybilgate/...
+
+# 2. Run the off-chain PKCE attestation signer (Go)
+go run ./cmd/signer
 Use code with caution.
 
-Roadmap (Grant Milestones)
+Grant Milestones (PR #21)
 
-• Milestone 1: Core p/sybilgate package, cryptographic signature verification, and >90% gno test coverage.
-• Milestone 2: Stateless Go OAuth 2.0 PKCE / PoP attestation signer + r/sybilgate_demo integration tests on gnodev.
-• Milestone 3: Public gno.land testnet deployment, TypeScript/Adena client helper, and developer integration guide.
+• [x] Pre-Grant Prototype: Core p/sybilgate AVL nullifier registry, unit tests, r/sybilgate_demo realm, CI workflow, and Go attestation signer scaffold.
+• [ ] Milestone 1: Full cryptographic signature verification inside p/sybilgate & >90% gno test coverage.
+• [ ] Milestone 2: End-to-end OAuth 2.0 PKCE flow & gnodev integration test suite.
+• [ ] Milestone 3: gno.land testnet deployment, TypeScript/Adena client helper, and developer integration guide.
 
-Author & Contact
+Author
 
-• Builder: Obiwan Obibo (@obi1web3)
-• Portfolio: https://obi1web3.github.io
-• Email: obiwan.john.kennedy@gmail.com
+• Obiwan Obibo (@obi1web3) — Portfolio · GitHub · obiwan.john.kennedy@gmail.com

@@ -1,0 +1,45 @@
+name: Gno & Go CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-gno:
+    name: Run Gno Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Install gno CLI
+        run: |
+          git clone --depth 1 https://github.com /tmp/gno
+          cd /tmp/gno/gno.land && go install ./cmd/gno
+
+      - name: Run gno test on p/sybilgate
+        run: gno test -v ./p/sybilgate/...
+
+  test-signer:
+    name: Build Off-Chain PKCE Signer
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Vet & Build Go Signer
+        run: |
+          go vet ./cmd/signer/...
+          go build -o bin/sybil-signer ./cmd/signer
