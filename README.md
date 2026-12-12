@@ -36,7 +36,7 @@ var gate *sybilgate.Gate
 func init() {
 	admin := std.CurrentRealm().Address()
 	gate = sybilgate.NewGate(admin, "gno.land/r/yourname/my_dao")
-	gate.AddSigner(admin, "pkce-signer-1", "<authorized_pubkey_hex>")
+	gate.AddSigner(admin, "pkce-signer-1", "02a1b2c3d4e5f60718293a4b5c6d7e8f90112233445566778899aabbccddeeff01")
 }
 
 func ProtectedAction(cur realm, signerID, nullifier string, expiresAt int64, sig string) {
