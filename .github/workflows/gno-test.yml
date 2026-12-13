@@ -42,4 +42,4 @@ jobs:
           cd /tmp/gno/gnovm && go install ./cmd/gno
 
       - name: Run gno test on p/sybilgate
-        run: gno test -v ./p/sybilgate/...
+        run: gno test -v ./p/sybilgate ./r/sybilgate_demo

@@ -1,0 +1,2 @@
+gno = "0.9"
+members = ["p/sybilgate", "r/sybilgate_demo"]
