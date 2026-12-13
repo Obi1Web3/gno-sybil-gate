@@ -39,7 +39,7 @@ jobs:
       - name: Install gno CLI
         run: |
           git clone --depth 1 https://github.com/gnolang/gno.git /tmp/gno
-          cd /tmp/gno/gno.land && go install ./cmd/gno
+          cd /tmp/gno/gnovm && go install ./cmd/gno
 
       - name: Run gno test on p/sybilgate
         run: gno test -v ./p/sybilgate/...
